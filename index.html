@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volt&Velvet — High Street. Elevated.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700;900&family=Syne:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void:    #080809;
+    --dark:    #111114;
+    --panel:   #18181D;
+    --border:  #272730;
+    --muted:   #4A4A5A;
+    --silver:  #9898AA;
+    --bone:    #E8E8EE;
+    --white:   #FFFFFF;
+    --volt:    #C8FF00;
+    --volt-dim:#9DC500;
+    --velvet:  #7B4F9E;
+    --velvet-lt:#A87ACC;
+    --red:     #FF2D55;
+    --font-display: 'Big Shoulders Display', sans-serif;
+    --font-body:    'Syne', sans-serif;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--bone);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLING ANNOUNCE ── */
+  .announce {
+    background: var(--volt);
+    color: var(--void);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 10px 0;
+    position: relative;
+    z-index: 10;
+  }
+  .announce-track {
+    display: inline-flex;
+    gap: 60px;
+    animation: marquee 22s linear infinite;
+  }
+  .announce-item {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+  .announce-dot { width:5px; height:5px; background:var(--void); border-radius:50%; display:inline-block; }
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: rgba(8,8,9,0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 60px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .nav-logo .amp { color: var(--volt); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--volt); }
+
+  .nav-right { display:flex; align-items:center; gap:16px; }
+
+  .nav-sale-badge {
+    background: var(--red);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    animation: blink-border 2s infinite;
+  }
+  @keyframes blink-border {
+    0%,100%{ box-shadow: 0 0 0 0 rgba(255,45,85,0); }
+    50%{ box-shadow: 0 0 0 3px rgba(255,45,85,0.3); }
+  }
+
+  .nav-cart {
+    background: var(--volt);
+    color: var(--void);
+    border: none;
+    padding: 10px 22px;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cart:hover { background: var(--volt-dim); transform: translateY(-1px); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span { width:22px; height:2px; background:var(--bone); display:block; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 95vh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, var(--void) 0%, rgba(8,8,9,0.5) 40%, rgba(8,8,9,0.1) 100%),
+      linear-gradient(to right, rgba(8,8,9,0.8) 0%, transparent 60%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: brightness(0.55) saturate(1.1);
+  }
+
+  /* Volt glow */
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: 40%;
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(200,255,0,0.08) 0%, transparent 70%);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    padding: 0 80px 80px;
+    max-width: 800px;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(200,255,0,0.3);
+    background: rgba(200,255,0,0.06);
+    padding: 6px 14px;
+    margin-bottom: 24px;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--volt);
+  }
+  .hero-tag-dot {
+    width: 5px; height: 5px;
+    background: var(--volt);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 10vw, 9rem);
+    font-weight: 900;
+    line-height: 0.88;
+    text-transform: uppercase;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .hero-title .volt-word { color: var(--volt); }
+  .hero-title .velvet-word { color: var(--velvet-lt); }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    color: rgba(232,232,238,0.6);
+    max-width: 440px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+
+  .hero-ctas { display:flex; gap:14px; flex-wrap:wrap; }
+
+  .btn-volt {
+    background: var(--volt);
+    color: var(--void);
+    text-decoration: none;
+    padding: 16px 36px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: inline-block;
+    transition: all 0.22s;
+    position: relative;
+  }
+  .btn-volt:hover {
+    background: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(200,255,0,0.25);
+  }
+
+  .btn-outline {
+    color: var(--bone);
+    text-decoration: none;
+    padding: 15px 34px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    display: inline-block;
+    transition: all 0.22s;
+  }
+  .btn-outline:hover { border-color: var(--volt); color: var(--volt); }
+
+  /* Hero stats strip */
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 56px;
+    padding-top: 36px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--volt);
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── PROMO BANNER ── */
+  .promo-banner {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .promo-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--white);
+    line-height: 1;
+  }
+  .promo-text .highlight { color: var(--volt); }
+
+  .promo-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    margin-top: 6px;
+  }
+
+  .promo-badge {
+    background: var(--red);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 16px 28px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    animation: shake 4s ease-in-out infinite;
+  }
+  @keyframes shake {
+    0%,90%,100%{ transform:rotate(0deg); }
+    92%{ transform:rotate(-2deg); }
+    94%{ transform:rotate(2deg); }
+    96%{ transform:rotate(-1deg); }
+    98%{ transform:rotate(1deg); }
+  }
+
+  /* ── TRUST BAR ── */
+  .trust {
+    background: var(--dark);
+    padding: 18px 60px;
+    display: flex;
+    justify-content: center;
+    gap: 56px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .trust-icon { color: var(--volt); font-size: 0.85rem; }
+
+  /* ── SECTION UTILS ── */
+  .sec-tag {
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--volt);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-tag::before {
+    content: '';
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--volt);
+  }
+
+  .sec-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+  .sec-title .accent { color: var(--volt); }
+
+  /* ── FEATURED ── */
+  .featured {
+    padding: 100px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .feat-media { position: relative; }
+
+  .feat-img-main {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.92);
+    transition: filter 0.4s;
+  }
+  .feat-img-main:hover { filter: brightness(1.02); }
+
+  /* Volt corner accent */
+  .feat-media::before {
+    content: '';
+    position: absolute;
+    top: -10px; left: -10px;
+    width: 56px; height: 56px;
+    border-top: 3px solid var(--volt);
+    border-left: 3px solid var(--volt);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .feat-media::after {
+    content: '';
+    position: absolute;
+    bottom: -10px; right: -10px;
+    width: 56px; height: 56px;
+    border-bottom: 3px solid var(--velvet);
+    border-right: 3px solid var(--velvet);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .feat-info { display:flex; flex-direction:column; gap:20px; }
+
+  .feat-sale-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,45,85,0.12);
+    border: 1px solid rgba(255,45,85,0.3);
+    color: var(--red);
+    padding: 5px 12px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    width: fit-content;
+  }
+
+  .feat-name {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+
+  .feat-price {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--volt);
+    line-height: 1;
+  }
+
+  .feat-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.85;
+    border-left: 2px solid var(--volt);
+    padding-left: 14px;
+  }
+
+  .feat-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    list-style: none;
+  }
+  .feat-specs li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--silver);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .feat-specs li::before {
+    content: '▸';
+    color: var(--volt);
+    font-size: 0.6rem;
+  }
+
+  .atc-btn {
+    background: var(--volt);
+    color: var(--void);
+    border: none;
+    padding: 18px 0;
+    width: 100%;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.22s;
+  }
+  .atc-btn:hover {
+    background: var(--white);
+    box-shadow: 0 8px 40px rgba(200,255,0,0.2);
+    transform: translateY(-2px);
+  }
+
+  /* ── CATEGORIES ── */
+  .categories {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 80px;
+  }
+  .cat-inner { max-width: 1400px; margin: 0 auto; }
+
+  .cat-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 44px;
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .cat-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .cat-card img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.45) saturate(0.7);
+    transition: filter 0.5s, transform 0.5s;
+  }
+  .cat-card:hover img {
+    filter: brightness(0.65) saturate(1);
+    transform: scale(1.04);
+  }
+
+  .cat-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8,8,9,0.9) 0%, transparent 55%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px 20px;
+  }
+
+  .cat-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+
+  .cat-count {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--volt);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .cat-arrow {
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 30px; height: 30px;
+    background: var(--volt);
+    color: var(--void);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 900;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: all 0.28s;
+  }
+  .cat-card:hover .cat-arrow { opacity: 1; transform: translateY(0); }
+
+  /* ── PRODUCT GRID ── */
+  .products {
+    padding: 100px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .prod-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 44px;
+  }
+
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .prod-card {
+    background: var(--panel);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s;
+    cursor: pointer;
+  }
+  .prod-card:hover { border-color: rgba(200,255,0,0.3); }
+
+  .prod-card-img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.85);
+    transition: transform 0.5s, filter 0.4s;
+  }
+  .prod-card:hover .prod-card-img { transform: scale(1.05); filter: brightness(1); }
+
+  .prod-card-body {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .prod-card-name {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--bone);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    margin-bottom: 6px;
+    min-height: 2.5em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .prod-card-price {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--volt);
+    margin-bottom: 10px;
+  }
+
+  .prod-card-btn {
+    width: 100%;
+    background: var(--border);
+    color: var(--bone);
+    border: none;
+    padding: 9px;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .prod-card-btn:hover { background: var(--volt); color: var(--void); }
+
+  /* ── ABOUT STRIP ── */
+  .about {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 100px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about::before {
+    content: 'V&V';
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: 22vw;
+    font-weight: 900;
+    color: rgba(200,255,0,0.025);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.04em;
+  }
+
+  .about-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 100px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .pillar {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    padding: 24px 20px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .pillar:hover { border-color: rgba(200,255,0,0.3); transform: translateY(-3px); }
+
+  .pillar-icon { font-size: 1.5rem; margin-bottom: 12px; display: block; }
+
+  .pillar-title {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .pillar-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── LIFESTYLE SPLIT ── */
+  .lifestyle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 70vh;
+  }
+
+  .lifestyle-img {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lifestyle-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.6) saturate(0.8);
+    transition: filter 0.6s;
+  }
+  .lifestyle-img:hover img { filter: brightness(0.75) saturate(1); }
+
+  .lifestyle-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 70%, var(--void) 100%);
+    pointer-events: none;
+  }
+
+  .lifestyle-content {
+    background: var(--void);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 70px;
+    position: relative;
+  }
+
+  .lifestyle-content::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--volt), transparent);
+  }
+
+  .lifestyle-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 0.95;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+  .lifestyle-title .glow {
+    color: var(--volt);
+    text-shadow: 0 0 40px rgba(200,255,0,0.35);
+  }
+
+  .lifestyle-body {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 400px;
+    margin-bottom: 40px;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testi {
+    padding: 100px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .testi-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: rgba(200,255,0,0.2); }
+
+  .testi-card::before {
+    content: '"';
+    font-family: var(--font-display);
+    font-size: 6rem;
+    font-weight: 900;
+    color: rgba(200,255,0,0.06);
+    position: absolute;
+    top: 10px; right: 20px;
+    line-height: 1;
+  }
+
+  .testi-stars {
+    color: var(--volt);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+  }
+
+  .testi-text {
+    font-size: 0.88rem;
+    color: var(--silver);
+    line-height: 1.85;
+    margin-bottom: 20px;
+  }
+
+  .testi-author {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--volt);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    background: var(--volt);
+    padding: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .newsletter::before {
+    content: 'VOLT';
+    position: absolute;
+    right: -40px;
+    top: -30px;
+    font-family: var(--font-display);
+    font-size: 18vw;
+    font-weight: 900;
+    color: rgba(8,8,9,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .nl-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .nl-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--void);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+
+  .nl-sub {
+    font-size: 0.88rem;
+    color: rgba(8,8,9,0.55);
+    line-height: 1.7;
+    margin-top: 14px;
+  }
+
+  .nl-form { display: flex; gap: 0; }
+
+  .nl-input {
+    flex: 1;
+    background: rgba(8,8,9,0.12);
+    border: 1px solid rgba(8,8,9,0.2);
+    border-right: none;
+    color: var(--void);
+    padding: 15px 18px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    font-weight: 500;
+  }
+  .nl-input::placeholder { color: rgba(8,8,9,0.4); }
+  .nl-input:focus { border-color: rgba(8,8,9,0.5); }
+
+  .nl-btn {
+    background: var(--void);
+    color: var(--volt);
+    border: 1px solid var(--void);
+    padding: 15px 28px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .nl-btn:hover { background: var(--dark); color: var(--volt); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--void);
+    border-top: 1px solid var(--border);
+    padding: 72px 80px 44px;
+  }
+
+  .footer-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 52px;
+  }
+
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .footer-brand .amp { color: var(--volt); }
+
+  .footer-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 260px;
+  }
+
+  .footer-col-title {
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--volt);
+    margin-bottom: 18px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--volt); }
+
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .footer-bottom a { color: var(--muted); text-decoration: none; }
+  .footer-bottom a:hover { color: var(--volt); }
+
+  /* ── REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .d1 { transition-delay: 0.1s; }
+  .d2 { transition-delay: 0.2s; }
+  .d3 { transition-delay: 0.3s; }
+  .d4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .featured { grid-template-columns: 1fr; padding: 60px 40px; }
+    .about-inner { grid-template-columns: 1fr; gap: 48px; }
+    .lifestyle { grid-template-columns: 1fr; }
+    .lifestyle-img { height: 55vw; }
+    .lifestyle-content { padding: 60px 40px; }
+    .nl-inner { grid-template-columns: 1fr; gap: 32px; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .promo-banner { flex-direction: column; padding: 32px 40px; text-align: center; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-content { padding: 0 24px 60px; }
+    .hero-stats { gap: 24px; }
+    .trust { padding: 18px 24px; gap: 22px; }
+    .featured { padding: 60px 24px; }
+    .categories { padding: 60px 24px; }
+    .products { padding: 60px 24px; }
+    .prod-grid { grid-template-columns: repeat(2, 1fr); }
+    .about { padding: 60px 24px; }
+    .about-pillars { grid-template-columns: 1fr; }
+    .lifestyle-content { padding: 48px 24px; }
+    .testi { padding: 60px 24px; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .newsletter { padding: 60px 24px; }
+    .nl-form { flex-direction: column; }
+    .nl-input { border-right: 1px solid rgba(8,8,9,0.2); }
+    footer { padding: 52px 24px 32px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  @media (max-width: 480px) {
+    .prod-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 3.5rem; }
+    .hero-ctas { flex-direction: column; align-items: flex-start; }
+    .cat-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SCROLLING ANNOUNCE BAR -->
+<div class="announce">
+  <div class="announce-track">
+    <span class="announce-item">Buy 2 Get 1 Free — Denim Shorts<span class="announce-dot"></span></span>
+    <span class="announce-item">Sitewide Sale Now Live<span class="announce-dot"></span></span>
+    <span class="announce-item">Free Shipping Over $50<span class="announce-dot"></span></span>
+    <span class="announce-item">84 Styles In Stock<span class="announce-dot"></span></span>
+    <span class="announce-item">Buy 2 Get 1 Free — Denim Shorts<span class="announce-dot"></span></span>
+    <span class="announce-item">Sitewide Sale Now Live<span class="announce-dot"></span></span>
+    <span class="announce-item">Free Shipping Over $50<span class="announce-dot"></span></span>
+    <span class="announce-item">84 Styles In Stock<span class="announce-dot"></span></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Volt<span class="amp">&</span>Velvet</div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Catalog</a></li>
+    <li><a href="#">New Arrivals</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <span class="nav-sale-badge">Sale Live</span>
+    <button class="nav-cart">Cart (0)</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <img class="hero-img"
+    src="https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/banner1.jpg?v=1775619547&w=1600&output=jpg"
+    alt="Volt&Velvet high street fashion"
+    onerror="this.src='https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/woman-in-fur-under-neon.jpg?v=1776208773&w=1600&output=jpg'">
+  <div class="hero-content">
+    <div class="hero-tag reveal"><span class="hero-tag-dot"></span>New Collection — Spring 2026</div>
+    <h1 class="hero-title reveal d1">
+      High<br>Street.<br><span class="volt-word">Elevated</span>.
+    </h1>
+    <p class="hero-sub reveal d2">
+      American streetwear reborn. Bold graphics, premium cuts, and statement pieces built for those who move with intention.
+    </p>
+    <div class="hero-ctas reveal d3">
+      <a href="#" class="btn-volt">Shop the Drop</a>
+      <a href="#" class="btn-outline">View All 84 Styles</a>
+    </div>
+    <div class="hero-stats reveal d4">
+      <div>
+        <div class="stat-num">84</div>
+        <div class="stat-label">Styles</div>
+      </div>
+      <div>
+        <div class="stat-num">$14</div>
+        <div class="stat-label">Starts From</div>
+      </div>
+      <div>
+        <div class="stat-num">B2G1</div>
+        <div class="stat-label">Denim Shorts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner">
+  <div>
+    <div class="promo-text">Buy 2 Get 1 <span class="highlight">Free</span> — Denim Shorts</div>
+    <div class="promo-sub">Limited Time · Ends June 30th · No Code Needed</div>
+  </div>
+  <div class="promo-badge">🔥 Shop the Deal</div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="trust-item"><span class="trust-icon">⚡</span> Sitewide Sale</div>
+  <div class="trust-item"><span class="trust-icon">📦</span> Free Shipping $50+</div>
+  <div class="trust-item"><span class="trust-icon">🔄</span> Free Returns</div>
+  <div class="trust-item"><span class="trust-icon">🛡️</span> Secure Checkout</div>
+  <div class="trust-item"><span class="trust-icon">🎯</span> 84 Styles In Stock</div>
+</div>
+
+<!-- FEATURED PRODUCT -->
+<section class="featured">
+  <div class="feat-media reveal">
+    <img class="feat-img-main"
+      src="https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/cf702622-5933-4df1-aed9-e91a4ecef24d.jpg?v=1775707004&w=800&output=jpg"
+      alt="American Retro Letter Embroidered Jacket">
+  </div>
+
+  <div class="feat-info">
+    <div>
+      <div class="sec-tag">Featured Drop</div>
+      <div class="feat-sale-tag">🔥 On Sale Now</div>
+    </div>
+    <h2 class="feat-name reveal">American Retro Letter Embroidered Jacket</h2>
+    <div class="feat-price reveal d1">$49.99</div>
+    <p class="feat-desc reveal d2">
+      High Street energy in a statement outer. Retro embroidery meets premium street construction — built for those who own the block.
+    </p>
+    <ul class="feat-specs reveal d3">
+      <li>Premium Construction</li>
+      <li>Retro Embroidery</li>
+      <li>Relaxed Street Fit</li>
+      <li>Multiple Colorways</li>
+    </ul>
+    <button class="atc-btn reveal d4" onclick="this.textContent='✓ Added!'; this.style.background='var(--velvet)'; this.style.color='var(--white)'; setTimeout(()=>{this.textContent='Add to Cart — $49.99'; this.style.background=''; this.style.color='';}, 2000)">
+      Add to Cart — $49.99
+    </button>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="cat-inner">
+    <div class="cat-header">
+      <div>
+        <div class="sec-tag">Collections</div>
+        <h2 class="sec-title reveal">Shop by <span class="accent">Category</span></h2>
+      </div>
+      <a href="#" class="btn-outline reveal" style="font-size:0.72rem; padding:10px 22px;">View All →</a>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card reveal">
+        <img src="https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/48978e91-7b63-4e86-9ead-2985749caec2.jpg?v=1775700454&w=400&output=jpg" alt="Hoodies">
+        <div class="cat-overlay">
+          <div class="cat-name">Hoodies</div>
+          <div class="cat-count">Street Essentials</div>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card reveal d1">
+        <img src="https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/b810540a-e38a-4793-81be-e61af211cbcb.jpg?v=1775699919&w=400&output=jpg" alt="T-Shirts">
+        <div class="cat-overlay">
+          <div class="cat-name">T-Shirts</div>
+          <div class="cat-count">From $20</div>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card reveal d2">
+        <img src="https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/573813f1-c06b-4e40-af90-210310a33ab6.jpg?v=1775911926&w=400&output=jpg" alt="Shorts">
+        <div class="cat-overlay">
+          <div class="cat-name">Denim Shorts</div>
+          <div class="cat-count">B2G1 Free</div>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card reveal d3">
+        <img src="https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/7bdd4cf0-d190-42ed-96d3-3d1579db9e09.jpg?v=1775912117&w=400&output=jpg" alt="Pants">
+        <div class="cat-overlay">
+          <div class="cat-name">Pants & Bottoms</div>
+          <div class="cat-count">Street Cuts</div>
+        </div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT GRID -->
+<section class="products">
+  <div class="prod-header">
+    <div>
+      <div class="sec-tag">Catalog</div>
+      <h2 class="sec-title reveal">Latest <span class="accent">Drops</span></h2>
+    </div>
+    <a href="#" class="btn-outline reveal" style="font-size:0.72rem; padding:10px 22px;">See All 84 →</a>
+  </div>
+  <div class="prod-grid">
+
+    <div class="prod-card reveal">
+      <img class="prod-card-img" src="https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/56497be5-34f2-4eae-9359-40c5336ea791.jpg?v=1775912491&w=400&output=jpg" alt="Inkjet Distressed Hoodie">
+      <div class="prod-card-body">
+        <div class="prod-card-name">High Street Inkjet Distressed Hoodie</div>
+        <div class="prod-card-price">$39.99</div>
+        <button class="prod-card-btn" onclick="atcFeedback(this)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d1">
+      <img class="prod-card-img" src="https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/48978e91-7b63-4e86-9ead-2985749caec2.jpg?v=1775700454&w=400&output=jpg" alt="Dark Style Letter Hoodie">
+      <div class="prod-card-body">
+        <div class="prod-card-name">Dark Style Letter Print Hoodie</div>
+        <div class="prod-card-price">$49.99</div>
+        <button class="prod-card-btn" onclick="atcFeedback(this)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d2">
+      <img class="prod-card-img" src="https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/fcfa83bd-b564-4566-aaca-8d714ad863ba.jpg?v=1775706909&w=400&output=jpg" alt="Retro Baseball Uniform">
+      <div class="prod-card-body">
+        <div class="prod-card-name">Retro Embroidered Leather Baseball Uniform</div>
+        <div class="prod-card-price">$44.99</div>
+        <button class="prod-card-btn" onclick="atcFeedback(this)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d3">
+      <img class="prod-card-img" src="https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/aa2c98a4-ec54-4ef0-9d81-84a501d791bb.jpg?v=1775699390&w=400&output=jpg" alt="Street Loose Pullover">
+      <div class="prod-card-body">
+        <div class="prod-card-name">Street Loose Pullover Casual</div>
+        <div class="prod-card-price">$39.99</div>
+        <button class="prod-card-btn" onclick="atcFeedback(this)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal">
+      <img class="prod-card-img" src="https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/573813f1-c06b-4e40-af90-210310a33ab6.jpg?v=1775911926&w=400&output=jpg" alt="Embroidered Denim Shorts">
+      <div class="prod-card-body">
+        <div class="prod-card-name">Embroidered Denim Shorts — B2G1 Free</div>
+        <div class="prod-card-price">$24.99</div>
+        <button class="prod-card-btn" onclick="atcFeedback(this)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d1">
+      <img class="prod-card-img" src="https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/78ff4fd4-f0a9-459a-9a60-88091d5988d9.jpg?v=1775699228&w=400&output=jpg" alt="Gothic Ripped Denim Shorts">
+      <div class="prod-card-body">
+        <div class="prod-card-name">Gothic Ripped Black Punk Denim Shorts</div>
+        <div class="prod-card-price">$24.99</div>
+        <button class="prod-card-btn" onclick="atcFeedback(this)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d2">
+      <img class="prod-card-img" src="https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/7bdd4cf0-d190-42ed-96d3-3d1579db9e09.jpg?v=1775912117&w=400&output=jpg" alt="Loose Casual Pants">
+      <div class="prod-card-body">
+        <div class="prod-card-name">High Street Loose Casual Pants</div>
+        <div class="prod-card-price">$29.99</div>
+        <button class="prod-card-btn" onclick="atcFeedback(this)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d3">
+      <img class="prod-card-img" src="https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/1078a542-1223-48b7-bf30-adeb78740e08.jpg?v=1775702814&w=400&output=jpg" alt="Retro Short Sleeve">
+      <div class="prod-card-body">
+        <div class="prod-card-name">Handsome Letter Retro Short Sleeve Tee</div>
+        <div class="prod-card-price">$20.00</div>
+        <button class="prod-card-btn" onclick="atcFeedback(this)">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT / PILLARS -->
+<section class="about">
+  <div class="about-inner">
+    <div>
+      <div class="sec-tag">Who We Are</div>
+      <h2 class="sec-title reveal">Built for<br><span class="accent">The Culture</span></h2>
+      <p style="font-size:0.88rem; color:var(--muted); line-height:1.85; margin-top:20px;" class="reveal d1">
+        Volt&Velvet is where high street energy meets elevated craft. Every piece is a statement — designed for those who wear their identity out loud.
+      </p>
+    </div>
+    <div class="about-pillars">
+      <div class="pillar reveal">
+        <span class="pillar-icon">👗</span>
+        <div class="pillar-title">Style Meets Comfort</div>
+        <p class="pillar-desc">Chic aesthetics with everyday practicality — look sharp, move easy.</p>
+      </div>
+      <div class="pillar reveal d1">
+        <span class="pillar-icon">✨</span>
+        <div class="pillar-title">Quality First</div>
+        <p class="pillar-desc">Premium fabrics and expert craftsmanship in every single piece.</p>
+      </div>
+      <div class="pillar reveal d2">
+        <span class="pillar-icon">🌿</span>
+        <div class="pillar-title">Sustainability</div>
+        <p class="pillar-desc">Eco-friendly materials and ethical production — fashion with a conscience.</p>
+      </div>
+      <div class="pillar reveal d3">
+        <span class="pillar-icon">⚡</span>
+        <div class="pillar-title">Always Dropping</div>
+        <p class="pillar-desc">New styles, new energy. Follow us on TikTok & Snapchat for first access.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIFESTYLE SPLIT -->
+<section class="lifestyle">
+  <div class="lifestyle-img">
+    <img src="https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/woman-in-fur-under-neon.jpg?v=1776208773&w=900&output=jpg"
+      alt="Volt&Velvet lifestyle"
+      onerror="this.src='https://wsrv.nl/?url=volt-velvet-store.myshopify.com/cdn/shop/files/fashionable-man-by-textured-wall.jpg?v=1776208737&w=900&output=jpg'">
+    <div class="lifestyle-img-overlay"></div>
+  </div>
+  <div class="lifestyle-content">
+    <h2 class="lifestyle-title reveal">Discover Your<br><span class="glow">Unique Style</span></h2>
+    <p class="lifestyle-body reveal d1">
+      Explore our carefully curated collection of fashion essentials, bold statement pieces, and timeless classics. Find the perfect look for every occasion and express your individuality with confidence.
+    </p>
+    <div class="reveal d2">
+      <a href="#" class="btn-volt">Shop Collection</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="sec-tag">Reviews</div>
+  <h2 class="sec-title reveal">What They're <span class="accent">Saying</span></h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I'm so impressed with the quality and style of the clothes. Every piece I've purchased fits perfectly and makes me feel amazing! The hoodie especially is fire."</p>
+      <div class="testi-author">— Sarah M.</div>
+    </div>
+    <div class="testi-card reveal d1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Customer service was outstanding — my questions were answered promptly, order arrived earlier than expected, and beautifully packaged. Will order again."</p>
+      <div class="testi-author">— Emily R.</div>
+    </div>
+    <div class="testi-card reveal d2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"You've become my favorite online fashion destination! Their selection is trendy, the fit is always spot-on, and the pieces are genuinely unique. Highly recommend."</p>
+      <div class="testi-author">— Jane T.</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="nl-inner">
+    <div>
+      <h2 class="nl-title">Stay in the<br>Drop Zone</h2>
+      <p class="nl-sub">Get early access to new arrivals, exclusive deals, and sale alerts before everyone else.</p>
+    </div>
+    <div>
+      <form class="nl-form">
+        <input class="nl-input" type="email" placeholder="your@email.com">
+        <button type="submit" class="nl-btn">Join the Drop</button>
+      </form>
+      <p style="font-size:0.7rem; color:rgba(8,8,9,0.4); margin-top:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">No spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Volt<span class="amp">&</span>Velvet</div>
+      <p class="footer-desc">High street fashion elevated. Bold graphics, premium cuts, and statement pieces for those who move with intention.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">All Products</a></li>
+        <li><a href="#">T-Shirts</a></li>
+        <li><a href="#">Hoodies</a></li>
+        <li><a href="#">Denim Shorts</a></li>
+        <li><a href="#">Jackets</a></li>
+        <li><a href="#">Pants</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Info</div>
+      <ul class="footer-links">
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Follow Us</div>
+      <ul class="footer-links">
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Snapchat</a></li>
+        <li><a href="#">Tumblr</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Volt&Velvet · All rights reserved</span>
+    <span>Designed by <a href="https://www.webframestudio.com">Webframe Studios</a></span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  reveals.forEach(el => obs.observe(el));
+
+  // Hero instant
+  document.querySelectorAll('.hero .reveal, .hero-stats .reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 150 + i * 150);
+  });
+
+  // ATC feedback
+  function atcFeedback(btn) {
+    const orig = btn.textContent;
+    btn.textContent = '✓ Added!';
+    btn.style.background = 'var(--volt)';
+    btn.style.color = 'var(--void)';
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 2000);
+  }
+</script>
+</body>
+</html>
